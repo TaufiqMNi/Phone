@@ -12,6 +12,7 @@ Web app (PWA) waktu solat untuk kegunaan sendiri, dibina untuk iPhone. Ia juga b
   - Nada loceng terbina dalam, atau **fail azan anda sendiri** (MP3/M4A). Boleh letak fail berasingan untuk azan Subuh.
 - Peringatan 5, 10, 15 atau 30 minit sebelum masuk waktu.
 - **Jadual bulanan**.
+- **Widget skrin kunci** melalui app percuma Scriptable. Widget memaparkan waktu seterusnya, jam dan kiraan detik (lihat di bawah).
 - **Tambah ke Kalendar iPhone** (fail `.ics`). Kalendar akan beri amaran pada setiap waktu solat walaupun telefon terkunci.
 - Boleh digunakan **luar talian**: fail app dan data waktu untuk bulan ini serta bulan depan disimpan dalam telefon.
 - Tema gelap atau cerah ikut tetapan telefon. Pilihan format 12 atau 24 jam.
@@ -29,6 +30,28 @@ Tips:
 - Setiap kali app dibuka, **ketik sekali di mana-mana** pada skrin (atau pada jalur "Ketik di sini untuk aktifkan bunyi azan"). iOS mewajibkan ketikan ini sebelum app boleh mainkan bunyi.
 - Hidupkan **Tetapan → Kekalkan skrin sentiasa hidup** jika telefon diletak di atas stand, contohnya di rumah atau di pejabat.
 - Untuk amaran Kalendar: **Settings → Sounds & Haptics → Calendar Alerts** untuk pilih nada amaran. Ulang "Tambah ke Kalendar" setiap bulan, atau pilih "Sehingga hujung tahun".
+
+## 📱 Widget skrin kunci
+
+iPhone hanya membenarkan widget daripada app yang dipasang dari App Store. Jadi widget ini menggunakan app percuma **[Scriptable](https://apps.apple.com/app/scriptable/id1405459188)**, yang menjalankan skrip `public/widget/waktu-azan-widget.js`.
+
+1. Pasang Scriptable dari App Store.
+2. Dalam web app Waktu Azan, tekan **📱 Widget skrin kunci**, kemudian **Salin kod widget**.
+3. Buka Scriptable, tekan **+**, tampal kod, dan namakan skrip **Waktu Azan**.
+4. Ketik skrip itu untuk jalankannya, kemudian pilih **Kesan lokasi saya** atau masukkan kod zon (cth. `SGR01`).
+5. Tekan lama pada skrin kunci, kemudian pilih **Customize → Lock Screen**. Tambah widget **Scriptable**, ketik widget itu, dan pilih Script **Waktu Azan**.
+
+| Saiz | Paparan |
+|---|---|
+| Segi empat (bawah jam) | 🌙 Asar 4:27 PM · kiraan detik `1:23:45` · waktu selepasnya |
+| Sebaris (atas jam) | 🌙 Asar 4:27 PM |
+| Bulat | Asar / 4:27 / PM |
+| Skrin utama kecil / sederhana | Waktu seterusnya + kiraan detik (sederhana: senarai waktu hari ini) |
+
+Nota:
+- Kiraan detik dikemas kini sendiri oleh iOS. Selepas masuk waktu, iOS yang menentukan bila widget dimuat semula, jadi nama waktu baharu mungkin lewat beberapa minit untuk muncul. Sementara itu, kiraan akan mengira naik (masa sejak masuk waktu).
+- Medan **Parameter** pada widget boleh diisi dengan kod zon (cth. `WLY01`) untuk menggunakan zon lain bagi widget tersebut.
+- Widget ini tidak mengeluarkan bunyi. Untuk amaran semasa telefon terkunci, gunakan **Tambah ke Kalendar**.
 
 ## Cara pasang di iPhone
 
@@ -60,6 +83,7 @@ public/
   sw.js                 Service worker (luar talian)
   manifest.webmanifest  Maklumat PWA
   icons/                Ikon app
+  widget/waktu-azan-widget.js  Skrip widget skrin kunci untuk Scriptable
 .github/workflows/pages.yml   Terbit automatik ke GitHub Pages
 ```
 

@@ -61,6 +61,7 @@
     <nav id="actions" class="actions" hidden>
       <button id="monthBtn" class="btn" type="button">📅 Jadual bulanan</button>
       <button id="calBtn" class="btn" type="button">🔔 Tambah ke Kalendar</button>
+      <button id="widgetBtn" class="btn wide" type="button">📱 Widget skrin kunci</button>
     </nav>
 
     <p id="status" class="status"></p>
@@ -192,6 +193,26 @@
       <p id="calStatus" class="hint"></p>
       <p class="hint">Selepas fail dibuka, tekan <b>Add All / Tambah Semua</b>. Jika tiada apa yang muncul, buka laman ini dalam Safari dan cuba lagi. Ulang setiap bulan atau bila tukar zon.</p>
     </section>
+  </dialog>
+
+  <!-- Widget skrin kunci (melalui app Scriptable) -->
+  <dialog id="widgetDlg" class="sheet">
+    <form method="dialog" class="sheet-head">
+      <h2>Widget skrin kunci</h2>
+      <button class="icon-btn close" value="close" aria-label="Tutup">✕</button>
+    </form>
+    <p class="hint">iPhone hanya benarkan widget daripada app yang dipasang dari App Store. Jadi widget ini menggunakan app percuma <b>Scriptable</b>. Widget memaparkan waktu seterusnya dan kiraan detik yang bergerak sendiri, terus di skrin kunci.</p>
+    <ol class="steps">
+      <li>Pasang <a href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable</a> dari App Store.</li>
+      <li>Tekan <b>Salin kod widget</b> di bawah.</li>
+      <li>Buka Scriptable, tekan <b>+</b>, kemudian tampal (Paste). Ketik tajuk di atas dan namakan <b>Waktu Azan</b>. Tekan <b>Done</b>.</li>
+      <li>Ketik skrip <b>Waktu Azan</b> untuk jalankannya. Pilih <b>Kesan lokasi saya</b>, atau masukkan kod zon <b id="widgetZone">anda</b>.</li>
+      <li>Tekan lama pada skrin kunci, kemudian pilih <b>Customize</b> → <b>Lock Screen</b>. Ketik ruang widget dan pilih <b>Scriptable</b>, kemudian pilih saiz.</li>
+      <li>Ketik widget yang baru ditambah, kemudian pada <b>Script</b> pilih <b>Waktu Azan</b>. Siap!</li>
+    </ol>
+    <button id="copyWidget" class="btn primary block" type="button" disabled>Memuat kod…</button>
+    <p id="widgetStatus" class="hint"></p>
+    <p class="hint">Saiz segi empat (di bawah jam) memaparkan nama waktu, jam, kiraan detik dan waktu selepasnya. Saiz sebaris (di atas jam) dan bulat juga disokong. iOS mengemas kini widget sendiri, jadi selepas masuk waktu, nama waktu baharu mungkin lewat beberapa minit untuk muncul. <a href="widget/waktu-azan-widget.js" target="_blank" rel="noopener">Lihat kod</a></p>
   </dialog>
 
   <!-- Paparan ketika azan -->

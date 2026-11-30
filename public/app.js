@@ -975,6 +975,69 @@
   }
 
   // ------------------------------------------------------------------
+  // Widget skrin kunci (skrip untuk app Scriptable)
+  // ------------------------------------------------------------------
+  function bindWidget() {
+    const dlg = $('widgetDlg');
+    const btn = $('copyWidget');
+    const status = $('widgetStatus');
+    let code = null;
+
+    // Muat kod dahulu supaya salinan berlaku terus dalam ketikan (keperluan Safari)
+    async function load() {
+      if (code) return;
+      btn.disabled = true;
+      btn.textContent = 'Memuat kod…';
+      try {
+        const res = await fetch('widget/waktu-azan-widget.js');
+        if (!res.ok) throw new Error();
+        code = await res.text();
+        btn.disabled = false;
+        btn.textContent = '📋 Salin kod widget';
+      } catch {
+        btn.textContent = 'Gagal memuat kod';
+        status.textContent = 'Semak sambungan internet dan buka semula.';
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+      dlg.append(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    }
+
+    $('widgetBtn').addEventListener('click', () => {
+      const z = ZONE_BY_CODE[settings.zone];
+      $('widgetZone').textContent = z ? z.code : 'anda';
+      status.textContent = '';
+      openDialog(dlg);
+      load();
+    });
+
+    btn.addEventListener('click', () => {
+      if (!code) return;
+      const done = () => {
+        status.textContent = '✓ Kod disalin. Sekarang buka Scriptable dan tampal.';
+        btn.textContent = '✓ Disalin';
+        setTimeout(() => { btn.textContent = '📋 Salin kod widget'; }, 2500);
+      };
+      const fail = () => {
+        if (fallbackCopy(code)) done();
+        else status.textContent = 'Tidak dapat menyalin. Buka "Lihat kod", kemudian pilih semua dan salin.';
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, fail);
+      else fail();
+    });
+  }
+
+  // ------------------------------------------------------------------
   // Mula
   // ------------------------------------------------------------------
   function init() {
@@ -982,6 +1045,7 @@
     bindSettings();
     bindMonth();
     bindCalendar();
+    bindWidget();
 
     $('zoneBtn').addEventListener('click', openSettings);
     $('settingsBtn').addEventListener('click', openSettings);

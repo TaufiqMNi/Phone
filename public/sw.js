@@ -1,5 +1,5 @@
 /* Service worker: simpan fail app untuk kegunaan luar talian. */
-const CACHE = 'waktu-azan-v1';
+const CACHE = 'waktu-azan-v2';
 const ASSETS = [
   './',
   'index.html',
@@ -11,6 +11,7 @@ const ASSETS = [
   'icons/icon-512.png',
   'icons/apple-touch-icon.png',
   'icons/favicon.png',
+  'widget/waktu-azan-widget.js',
 ];
 
 self.addEventListener('install', (event) => {
